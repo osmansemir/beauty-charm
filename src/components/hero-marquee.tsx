@@ -1,29 +1,28 @@
-import { Marquee } from "@/components/ui/marquee";
+import { AutoScroller } from "@/components/ui/auto-scroller";
 import Photo from "@/components/ui/photo";
 import { images } from "@/data/images";
 
 const heroImages = images.filter((img) => img.hero);
 
-/** Decorative, continuously scrolling photo strip (pauses on hover). */
+/** Photo strip at the top of the home page: scrolls by itself and can be swiped. */
 function HeroMarquee() {
   return (
-    <div aria-hidden className="relative w-full overflow-hidden">
-      <Marquee pauseOnHover repeat={4} className="p-0 [--duration:70s] [--gap:0.375rem]">
-        {heroImages.map((img, i) => (
-          <div key={img.id} className="w-52 shrink-0 sm:w-64 md:w-72">
-            <Photo
-              image={img}
-              ratio="4/5"
-              width={600}
-              sizes="(min-width: 768px) 288px, (min-width: 640px) 256px, 208px"
-              alt=""
-              loading={i < 4 ? "eager" : "lazy"}
-              fetchPriority={i < 2 ? "high" : "low"}
-            />
-          </div>
-        ))}
-      </Marquee>
-    </div>
+    <AutoScroller label="Recent work" speed={35}>
+      {heroImages.map((img, i) => (
+        <div key={img.id} className="w-40 shrink-0 snap-start sm:w-56 md:w-72">
+          <Photo
+            image={img}
+            ratio="4/5"
+            width={600}
+            sizes="(min-width: 768px) 288px, (min-width: 640px) 224px, 160px"
+            alt=""
+            draggable={false}
+            loading={i < 4 ? "eager" : "lazy"}
+            fetchPriority={i < 2 ? "high" : "low"}
+          />
+        </div>
+      ))}
+    </AutoScroller>
   );
 }
 
