@@ -47,7 +47,7 @@ function Header() {
           <span className="font-serif text-lg tracking-wide">{site.name}</span>
         </Link>
 
-        <nav aria-label="Main" className="hidden md:block">
+        <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-7 font-serif">
             {navLinks.map((link) => (
               <li key={link.to}>
@@ -77,7 +77,7 @@ function Header() {
           </Button>
           <button
             type="button"
-            className="-mr-2 inline-flex size-11 items-center justify-center rounded-full hover:bg-blush-soft md:hidden"
+            className="-mr-2 inline-flex size-11 items-center justify-center rounded-full hover:bg-blush-soft lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -92,7 +92,7 @@ function Header() {
       <div
         id="mobile-menu"
         className={cn(
-          "grid overflow-hidden transition-[grid-template-rows] duration-300 md:hidden",
+          "grid overflow-hidden transition-[grid-template-rows] duration-300 lg:hidden",
           open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
         )}
         inert={!open}
