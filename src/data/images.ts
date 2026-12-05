@@ -21,9 +21,12 @@ export type PortfolioImage = {
   featured?: boolean;
   /** Shown in the moving photo strip at the top of the home page. */
   hero?: boolean;
+  /** Kept out of the portfolio grids (e.g. the artist's own portrait). */
+  hidden?: boolean;
 };
 
 export const images: PortfolioImage[] = [
+  { id: "meryem", src: "/images/meryem.png", alt: "Portrait of Meryem Osman, makeup artist", category: "natural", width: 800, height: 800, hidden: true },
   { id: "photo-1", src: "/images/photo_1_2026-12-05_17-51-18.jpg", alt: "Glam makeup with a classic red lip and lifted lashes", category: "glam", width: 960, height: 1280, hero: true },
   { id: "photo-2", src: "/images/photo_2_2026-12-05_17-51-18.jpg", alt: "Soft smoky eye with a rosy nude lip", category: "glam", width: 1116, height: 1280 },
   { id: "photo-3", src: "/images/photo_3_2026-12-05_17-51-18.jpg", alt: "Sculpted glam with a satin nude lip", category: "glam", width: 960, height: 1280 },
@@ -81,7 +84,7 @@ export const images: PortfolioImage[] = [
 ];
 
 /** Images shown in the public portfolio. */
-export const portfolioImages = images;
+export const portfolioImages = images.filter((img) => !img.hidden);
 
 /** Path of the 640px WebP thumbnail made by `npm run thumbs`. */
 function thumbUrl(img: PortfolioImage) {

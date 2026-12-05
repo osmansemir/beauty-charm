@@ -49,9 +49,12 @@ When you have a domain, set `url` there too, and replace
    To find a file's size: `magick identify public/images/sara-wedding.jpg`.
 
 A category with no photos (currently **Bridal**) is hidden from the portfolio
-filters automatically and appears as soon as it has one photo. To use your own
-portrait on the Home and About pages, add it as an image and set
-`portraitImageId` in `src/data/about.ts` to its id.
+filters automatically and appears as soon as it has one photo.
+
+The portrait on the Home and About pages is the `meryem` entry
+(`public/images/meryem.png`). To change it, replace the file (then run
+`npm run thumbs`) or point `portraitImageId` in `src/data/about.ts` at another
+image. `hidden: true` keeps a photo out of the portfolio grids.
 
 Files in `public/images/` that are not listed in `images.ts` are not shown, but
 they are still uploaded with the site, so delete ones you don't need.
@@ -87,7 +90,7 @@ real review exists.
 - [ ] Real email, phone, WhatsApp number and Instagram in `site.ts`
 - [ ] Domain set in `site.ts`, `sitemap.xml` and `robots.txt`
 - [ ] Prices, durations and FAQ answers marked `TODO` confirmed
-- [ ] Bridal photos added, and your own portrait set in `about.ts`
+- [ ] Bridal photos added
 - [ ] `ogImage` in `site.ts` is the photo you want shown when the site is shared
 - [ ] Placeholder testimonials replaced or left hidden
 - [ ] `npm run build` and `npm run lint` pass

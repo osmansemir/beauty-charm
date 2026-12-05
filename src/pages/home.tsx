@@ -118,7 +118,12 @@ function LocalBusinessJsonLd() {
     image: absoluteUrl(site.ogImage),
     email: site.email,
     telephone: site.phone,
-    founder: { "@type": "Person", name: site.artist, jobTitle: "Makeup Artist" },
+    founder: {
+      "@type": "Person",
+      name: site.artist,
+      jobTitle: "Makeup Artist",
+      image: absoluteUrl(getImage(about.portraitImageId).src),
+    },
     address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: site.country },
     areaServed: { "@type": "Country", name: "United Arab Emirates" },
     knowsLanguage: site.languages,
