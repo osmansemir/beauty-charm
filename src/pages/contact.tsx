@@ -34,7 +34,7 @@ function EnquiryForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="bg-white p-6 ring-1 ring-ink/5 md:p-8">
+    <form onSubmit={onSubmit} lang="en-GB" className="bg-white p-6 ring-1 ring-ink/5 md:p-8">
       <h2 className="text-2xl md:text-3xl">Send an enquiry</h2>
       <p className="mt-2 text-sm text-ink-soft">
         This opens WhatsApp or your email app with your details filled in. Nothing is stored on this site.
@@ -46,7 +46,7 @@ function EnquiryForm() {
         </label>
         <label className="block text-sm font-semibold">
           Date of the event
-          <input name="date" type="date" className={field} />
+          <input name="date" type="date" lang="en-GB" className={field} />
         </label>
         <label className="block text-sm font-semibold sm:col-span-2">
           Service
@@ -95,11 +95,11 @@ function EnquiryForm() {
 
 function Contact() {
   const channels = [
-    { Icon: MessageCircle, label: "WhatsApp", value: "Message me (fastest)", href: whatsappUrl(), external: true },
-    { Icon: Mail, label: "Email", value: site.email, href: emailHref(), external: false },
-    { Icon: Phone, label: "Phone", value: site.phone, href: phoneHref, external: false },
-    { Icon: Instagram, label: "Instagram", value: `@${site.instagram}`, href: instagramUrl, external: true },
-    { Icon: Linkedin, label: "LinkedIn", value: "Meryem Osman", href: site.linkedin, external: true },
+    { Icon: MessageCircle, label: "WhatsApp", name: "Message Meryem on WhatsApp", value: "Message me (fastest)", href: whatsappUrl(), external: true },
+    { Icon: Mail, label: "Email", name: `Email Meryem at ${site.email}`, value: site.email, href: emailHref(), external: false },
+    { Icon: Phone, label: "Phone", name: `Call Meryem by phone on ${site.phone}`, value: site.phone, href: phoneHref, external: false },
+    { Icon: Instagram, label: "Instagram", name: "Meryem on Instagram", value: `@${site.instagram}`, href: instagramUrl, external: true },
+    { Icon: Linkedin, label: "LinkedIn", name: "Meryem on LinkedIn", value: "Meryem Osman", href: site.linkedin, external: true },
   ];
   return (
     <>
@@ -117,10 +117,11 @@ function Contact() {
         <div className="grid gap-8 lg:grid-cols-[2fr_3fr] lg:gap-12">
           <div>
             <ul className="space-y-3">
-              {channels.map(({ Icon, label, value, href, external }) => (
+              {channels.map(({ Icon, label, name, value, href, external }) => (
                 <li key={label}>
                   <a
                     href={href}
+                    aria-label={name}
                     {...(external && { target: "_blank", rel: "noopener noreferrer" })}
                     className="flex items-center gap-4 bg-blush-soft p-4 transition-colors hover:bg-blush"
                   >

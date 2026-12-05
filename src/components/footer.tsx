@@ -4,10 +4,10 @@ import { navLinks } from "@/config/nav";
 import { emailHref, instagramUrl, site, whatsappUrl } from "@/config/site";
 
 const socials = [
-  { href: instagramUrl, label: "Instagram", Icon: Instagram, external: true },
-  { href: whatsappUrl(), label: "WhatsApp", Icon: MessageCircle, external: true },
-  { href: emailHref(), label: "Email", Icon: Mail, external: false },
-  { href: site.linkedin, label: "LinkedIn", Icon: Linkedin, external: true },
+  { href: instagramUrl, label: "Meryem on Instagram", Icon: Instagram, external: true },
+  { href: whatsappUrl(), label: "Message Meryem on WhatsApp", Icon: MessageCircle, external: true },
+  { href: emailHref(), label: "Email Meryem", Icon: Mail, external: false },
+  { href: site.linkedin, label: "Meryem on LinkedIn", Icon: Linkedin, external: true },
 ];
 
 function Footer() {

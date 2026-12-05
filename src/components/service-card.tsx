@@ -22,7 +22,7 @@ function ServiceCard({ service, showSummary = false }: { service: Service; showS
         />
       </div>
       <div className="flex flex-1 flex-col bg-blush px-3 py-3 sm:px-4 sm:py-4">
-        <h3 className="flex items-start justify-between gap-2 text-lg leading-snug sm:text-xl">
+        <h3 className="flex min-h-[2lh] items-start justify-between gap-2 text-lg leading-snug sm:text-xl">
           {service.name}
           <ArrowRight className="mt-1 hidden size-5 sm:block shrink-0 transition-transform group-hover:translate-x-1" aria-hidden />
         </h3>

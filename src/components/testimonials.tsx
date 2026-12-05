@@ -6,7 +6,7 @@ import { testimonials } from "@/data/testimonials";
 function Testimonials() {
   if (testimonials.length === 0) return null;
   return (
-    <section className="container-page py-16 md:py-24" aria-labelledby="testimonials-title">
+    <section className="container-page pt-16 md:pt-24" aria-labelledby="testimonials-title">
       <SectionHeading eyebrow="Kind words" title={<span id="testimonials-title">From my clients</span>} />
       <ul className="grid gap-6 md:grid-cols-3">
         {testimonials.map((t, i) => (

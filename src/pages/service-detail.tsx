@@ -16,7 +16,9 @@ function ServiceDetail() {
   if (!service) return <NotFound />;
 
   const cover = getImage(service.coverImageId);
-  const recentWork = imagesByCategory(service.galleryCategory).slice(0, 4);
+  const recentWork = imagesByCategory(service.galleryCategory)
+    .filter((img) => img.id !== cover.id)
+    .slice(0, 4);
   const message = `Hi ${site.firstName}, I'd like to book ${service.name} on [date].`;
 
   return (
