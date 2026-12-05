@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 type PhotoProps = Omit<ComponentProps<"img">, "src" | "alt" | "width" | "height"> & {
   image: PortfolioImage;
-  /** Width of the fallback src in px. */
+  /** Roughly how wide the image is shown, in CSS px (picks the fallback file). */
   width?: number;
   /** Override the image's own aspect ratio, e.g. "3/4". */
   ratio?: string;
@@ -15,15 +15,14 @@ type PhotoProps = Omit<ComponentProps<"img">, "src" | "alt" | "width" | "height"
 /** A portfolio image with lazy loading, srcset and a fixed aspect ratio. */
 function Photo({ image, width = 800, ratio, alt, sizes, className, style, loading = "lazy", ...props }: PhotoProps) {
   const [rw, rh] = ratio ? ratio.split("/").map(Number) : [image.width, image.height];
-  const sized = { ...image, width: rw * 100, height: rh * 100 };
   return (
     <img
-      src={imageUrl(sized, width)}
-      srcSet={imageSrcSet(sized)}
+      src={imageUrl(image, width)}
+      srcSet={imageSrcSet(image)}
       sizes={sizes ?? "(min-width: 768px) 33vw, 50vw"}
       alt={alt ?? image.alt}
-      width={sized.width}
-      height={sized.height}
+      width={rw * 100}
+      height={rh * 100}
       loading={loading}
       decoding="async"
       style={{ aspectRatio: `${rw} / ${rh}`, ...style }}

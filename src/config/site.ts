@@ -22,10 +22,12 @@ export const site = {
   instagram: "beautycharm",
   /** Final public URL, no trailing slash. Also update public/sitemap.xml and public/robots.txt. */
   url: "https://www.beautycharm.ae",
-  /** Absolute URL of the image used when the site is shared on social media. */
-  ogImage:
-    "https://images.unsplash.com/photo-1594465919760-441fe5908ab0?w=1200&h=630&fit=crop&q=80&auto=format",
+  /** Image used when the site is shared on social media (path under public/). */
+  ogImage: "/images/photo_41_2026-12-05_17-51-18.jpg",
 } as const;
+
+/** Turns a site path like "/images/x.jpg" into a full URL. */
+export const absoluteUrl = (path: string) => (path.startsWith("/") ? `${site.url}${path}` : path);
 
 export const instagramUrl = `https://instagram.com/${site.instagram}`;
 export const phoneHref = `tel:${site.phone.replace(/[^\d+]/g, "")}`;

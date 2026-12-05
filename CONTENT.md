@@ -6,7 +6,7 @@ never need to touch the page layouts to change content.
 | What | File |
 | --- | --- |
 | Email, phone, WhatsApp, Instagram, domain | `src/config/site.ts` |
-| Photos (portfolio, hero strip, featured, portrait) | `src/data/images.ts` |
+| Photos (portfolio, hero strip, featured, portrait) | `src/data/images.ts` + files in `public/images/` |
 | Portfolio categories | `src/data/portfolio.ts` |
 | Services, prices, durations, what's included | `src/data/services.ts` |
 | Bio, credentials, campaigns, "Why book with me" | `src/data/about.ts` |
@@ -26,32 +26,39 @@ When you have a domain, set `url` there too, and replace
 
 ## Adding photos
 
-1. Export each photo as JPG or WebP, about **1600 px on the long side**, under
-   ~400 KB.
-2. Put it in `public/portfolio/<category>/`, for example
-   `public/portfolio/bridal/sara-wedding.jpg`. Categories: `bridal`, `glam`,
-   `editorial`, `events`, `natural`.
-3. Add an entry to the `images` list in `src/data/images.ts`:
+1. Export each photo as JPG, about **1280–1600 px on the long side**. Avoid
+   screenshots and photos with stickers or text on them.
+2. Put it in `public/images/`, e.g. `public/images/sara-wedding.jpg`.
+3. Run `npm run thumbs`. This makes a small WebP copy in
+   `public/images/thumbs/` that the grids load on phones (needs ImageMagick;
+   commit the new thumbnail too).
+4. Add an entry to the `images` list in `src/data/images.ts`:
 
    ```ts
    {
      id: "bridal-sara",                       // unique, no spaces
-     src: "/portfolio/bridal/sara-wedding.jpg",
+     src: "/images/sara-wedding.jpg",
      alt: "Soft bridal glam with a pink lip",  // describe the look
-     category: "bridal",
+     category: "bridal",                      // bridal, glam, editorial, events, natural
      width: 1200, height: 1600,               // the file's real pixel size
      featured: true,                          // optional: show on home page
      hero: true,                              // optional: show in the top strip
    },
    ```
 
-4. Delete the Unsplash placeholder entries (the ones using `U.a` … `U.e`) once
-   each category has real photos. Keep an entry with `id: "portrait"` for your
-   own portrait on the About and Home pages.
+   To find a file's size: `magick identify public/images/sara-wedding.jpg`.
+
+A category with no photos (currently **Bridal**) is hidden from the portfolio
+filters automatically and appears as soon as it has one photo. To use your own
+portrait on the Home and About pages, add it as an image and set
+`portraitImageId` in `src/data/about.ts` to its id.
+
+Files in `public/images/` that are not listed in `images.ts` are not shown, but
+they are still uploaded with the site, so delete ones you don't need.
 
 Services choose their card photo with `coverImageId`, so if you delete an image
 that a service uses, update `coverImageId` in `src/data/services.ts` as well.
-The build fails with "Unknown image id" if one is missing.
+If one is missing, the page shows an "Unknown image id" error in the browser.
 
 ## Services and prices
 
@@ -80,8 +87,8 @@ real review exists.
 - [ ] Real email, phone, WhatsApp number and Instagram in `site.ts`
 - [ ] Domain set in `site.ts`, `sitemap.xml` and `robots.txt`
 - [ ] Prices, durations and FAQ answers marked `TODO` confirmed
-- [ ] Unsplash placeholders replaced with your own photos, plus your portrait
-- [ ] `ogImage` in `site.ts` points to one of your own photos (1200 × 630)
+- [ ] Bridal photos added, and your own portrait set in `about.ts`
+- [ ] `ogImage` in `site.ts` is the photo you want shown when the site is shared
 - [ ] Placeholder testimonials replaced or left hidden
 - [ ] `npm run build` and `npm run lint` pass
 - [ ] Lighthouse (mobile) ≥ 90 in every category

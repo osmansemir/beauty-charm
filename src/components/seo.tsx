@@ -1,5 +1,5 @@
 import { useLocation } from "react-router-dom";
-import { site } from "@/config/site";
+import { absoluteUrl, site } from "@/config/site";
 
 type SeoProps = {
   /** Page title; the site name is appended. Omit on the home page. */
@@ -23,7 +23,7 @@ function Seo({ title, description = site.description, image = site.ogImage }: Se
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />
-      <meta property="og:image" content={image} />
+      <meta property="og:image" content={absoluteUrl(image)} />
       <meta name="twitter:card" content="summary_large_image" />
     </>
   );

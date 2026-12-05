@@ -9,7 +9,7 @@ import ServiceCard from "@/components/service-card";
 import Testimonials from "@/components/testimonials";
 import { Button } from "@/components/ui/button";
 import Photo from "@/components/ui/photo";
-import { site } from "@/config/site";
+import { absoluteUrl, site } from "@/config/site";
 import { about } from "@/data/about";
 import { featuredImages, getImage } from "@/data/portfolio";
 import { services } from "@/data/services";
@@ -115,7 +115,7 @@ function LocalBusinessJsonLd() {
     name: site.name,
     description: site.description,
     url: site.url,
-    image: site.ogImage,
+    image: absoluteUrl(site.ogImage),
     email: site.email,
     telephone: site.phone,
     founder: { "@type": "Person", name: site.artist, jobTitle: "Makeup Artist" },

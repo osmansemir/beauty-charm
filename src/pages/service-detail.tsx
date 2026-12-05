@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import Photo from "@/components/ui/photo";
 import { site, whatsappUrl } from "@/config/site";
 import { getImage, imagesByCategory } from "@/data/portfolio";
-import { imageUrl } from "@/data/images";
 import { formatPrice, getService } from "@/data/services";
 import NotFound from "@/pages/not-found";
 
@@ -22,7 +21,7 @@ function ServiceDetail() {
 
   return (
     <>
-      <Seo title={service.name} description={service.summary} image={imageUrl(cover, 1200)} />
+      <Seo title={service.name} description={service.summary} image={cover.src} />
       <section className="container-page py-10 md:py-14">
         <Link to="/services" className="inline-flex items-center gap-1.5 text-sm font-semibold hover:text-rose">
           <ArrowLeft className="size-4" aria-hidden /> All services

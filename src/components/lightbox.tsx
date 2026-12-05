@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { imageSrcSet, imageUrl, type PortfolioImage } from "@/data/images";
+import type { PortfolioImage } from "@/data/images";
 import { categoryLabel } from "@/data/portfolio";
 
 type LightboxProps = {
@@ -54,10 +54,8 @@ function Lightbox({ images, index, onChange }: LightboxProps) {
       <div data-backdrop="true" className="flex h-full flex-col items-center justify-center px-4 py-16 md:px-20">
         <img
           key={image.id}
-          src={imageUrl(image, 1600)}
-          srcSet={imageSrcSet(image, [800, 1200, 1600, 2000])}
-          sizes="90vw"
-          alt={image.alt}
+          src={image.src}
+                    alt={image.alt}
           className="max-h-full max-w-full animate-in object-contain fade-in duration-300"
         />
         <p className="mt-4 text-center text-sm text-white/80" aria-live="polite">

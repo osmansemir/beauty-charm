@@ -24,6 +24,11 @@ export function imagesByCategory(category?: Category): PortfolioImage[] {
     : portfolioImages;
 }
 
+/** Categories that have at least one photo (empty ones are hidden). */
+export const activeCategories = categories.filter((c) =>
+  portfolioImages.some((img) => img.category === c.id),
+);
+
 export const featuredImages = portfolioImages.filter((img) => img.featured);
 
 export function getImage(id: string): PortfolioImage {

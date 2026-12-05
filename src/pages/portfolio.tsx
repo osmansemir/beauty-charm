@@ -3,7 +3,7 @@ import Gallery from "@/components/gallery";
 import SectionHeading from "@/components/section-heading";
 import Seo from "@/components/seo";
 import BookingCta from "@/components/booking-cta";
-import { categories, imagesByCategory, isCategory } from "@/data/portfolio";
+import { activeCategories, imagesByCategory, isCategory } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 
 function Portfolio() {
@@ -12,7 +12,7 @@ function Portfolio() {
   const active = isCategory(raw) ? raw : undefined;
   const images = imagesByCategory(active);
 
-  const chips = [{ id: undefined, label: "All" }, ...categories];
+  const chips = [{ id: undefined, label: "All" }, ...activeCategories];
 
   return (
     <>
@@ -46,7 +46,11 @@ function Portfolio() {
         <p className="sr-only" aria-live="polite">
           Showing {images.length} photos
         </p>
-        <Gallery key={active ?? "all"} images={images} />
+        {images.length > 0 ? (
+          <Gallery key={active ?? "all"} images={images} />
+        ) : (
+          <p className="py-16 text-center text-lg text-ink-soft">New photos coming soon.</p>
+        )}
       </section>
       <BookingCta />
     </>

@@ -1,7 +1,9 @@
 /** Text for the About page and the intro on the home page. */
 export const about = {
   headline: "Hi, I'm Meryem",
-  portraitImageId: "portrait",
+  // TODO(Meryem): add a portrait of yourself to images.ts and put its id here.
+  // Until then this shows one of your looks.
+  portraitImageId: "photo-21",
 
   /** Short bio for the home page. */
   shortBio:

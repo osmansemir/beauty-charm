@@ -38,7 +38,7 @@ const allServices: Service[] = [
       "Touch-up essentials for the day",
       "On-location service (optional)",
     ],
-    coverImageId: "bridal-1",
+    coverImageId: "photo-21",
     galleryCategory: "bridal",
   },
   {
@@ -51,7 +51,7 @@ const allServices: Service[] = [
     duration: "60–90 min",
     priceFrom: null,
     includes: ["Skin preparation", "Full face makeup", "Lashes", "Setting for long wear"],
-    coverImageId: "events-1",
+    coverImageId: "photo-63",
     galleryCategory: "events",
   },
   {
@@ -63,7 +63,7 @@ const allServices: Service[] = [
     duration: "60–75 min",
     priceFrom: null,
     includes: ["Skin preparation", "Full face makeup", "Lashes"],
-    coverImageId: "glam-1",
+    coverImageId: "photo-1",
     galleryCategory: "glam",
   },
   {
@@ -81,7 +81,7 @@ const allServices: Service[] = [
       "Full face makeup",
       "On-set touch-ups",
     ],
-    coverImageId: "editorial-1",
+    coverImageId: "photo-41",
     galleryCategory: "editorial",
   },
   {
@@ -99,7 +99,7 @@ const allServices: Service[] = [
       "Step-by-step tutorial on your face",
       "Personal product list",
     ],
-    coverImageId: "natural-1",
+    coverImageId: "photo-14",
     galleryCategory: "natural",
     draft: true,
   },
