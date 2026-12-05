@@ -11,14 +11,15 @@ export const about = {
   /** Longer bio for the About page, one string per paragraph. */
   bio: [
     "I'm a Dubai-based makeup artist with more than ten years in luxury beauty in the UAE.",
-    "My career began as a professional makeup artist with NYX Professional Makeup, where I created bridal and photoshoot looks. From there I worked with L'Oréal and Louis Vuitton, and spent eight years at Charlotte Tilbury's Dubai Mall flagship, working with clients every day on looks for weddings, events and the camera.",
+    "My career began as a professional makeup artist with NYX Professional Makeup, where I created bridal and photoshoot looks. From there I was a Sales Supervisor at L'Oréal and gave luxury beauty and fragrance consultations for Louis Vuitton, before spending eight years at Charlotte Tilbury's Dubai Mall flagship, working with clients every day on looks for weddings, events and the camera.",
     "Today I bring that same luxury standard to brides, shoots and special occasions. My aim is always the same: a look that feels like you, only more radiant, and that lasts as long as your day does.",
   ],
 
   credentials: [
     "10+ years in luxury beauty in the UAE",
     "8 years at Charlotte Tilbury, Dubai Mall flagship",
-    "Beauty and fragrance consultations for L'Oréal and Louis Vuitton",
+    "Sales Supervisor at L'Oréal",
+    "Luxury beauty and fragrance consultations for Louis Vuitton",
     "Professional makeup artist at NYX Professional Makeup (bridal and photoshoot)",
     "LVMH certified",
     "Recognised at Charlotte Tilbury's Middle East Retail Conference (\"Disrupt & Innovate\")",
