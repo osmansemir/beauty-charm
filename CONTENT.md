@@ -104,6 +104,19 @@ npm run dev       # local preview at http://localhost:5173
 npm run build     # production build in dist/
 ```
 
-The site is static. Deploy `dist/` to Vercel or Netlify. `vercel.json` and
-`public/_redirects` already send every address to the app, so links like
-`/services/bridal` work when opened directly.
+The site is static and deploys to **Cloudflare** (settings in `wrangler.jsonc`).
+
+**From your computer:** run `npx wrangler login` once, then `npm run deploy`.
+This builds the site and uploads `dist/`. The first deploy prints the address
+(`beauty-charm.<your-account>.workers.dev`).
+
+**Automatically on every push:** in the Cloudflare dashboard go to
+*Workers & Pages → Create → Import a repository*, pick this repo and keep the
+suggested settings (build command `npm run build`, deploy command
+`npx wrangler deploy`).
+
+Links like `/services/bridal` work when opened directly, because
+`wrangler.jsonc` sends unknown addresses to the app. Cache rules are in
+`public/_headers`. To use your own domain, add it under the project's
+*Settings → Domains & Routes*, then update `url` in `site.ts`, `sitemap.xml`
+and `robots.txt`.

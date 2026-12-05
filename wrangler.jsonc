@@ -1,0 +1,11 @@
+// Cloudflare deployment settings. `npm run deploy` builds the site and uploads dist/.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "beauty-charm",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Send unknown addresses like /services/bridal to the app instead of a 404.
+    "not_found_handling": "single-page-application"
+  }
+}
