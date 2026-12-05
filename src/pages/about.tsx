@@ -1,4 +1,4 @@
-import { Award, Camera, Languages, Sparkles } from "lucide-react";
+import { ArrowRight, Award, Camera, Languages, Sparkles } from "lucide-react";
 import BookingCta from "@/components/booking-cta";
 import Reveal from "@/components/reveal";
 import SectionHeading from "@/components/section-heading";
@@ -56,6 +56,14 @@ function About() {
                 </li>
               ))}
             </ul>
+            <a
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex items-center gap-1.5 font-semibold text-rose-dark underline-offset-4 hover:underline"
+            >
+              See my full experience on LinkedIn <ArrowRight className="size-4" aria-hidden />
+            </a>
           </Reveal>
           <Reveal delay={100}>
             <h2 className="flex items-center gap-3 text-3xl">

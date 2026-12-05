@@ -19,6 +19,7 @@ export const site = {
   /** International format, digits only, no "+" (used for wa.me links). */
   whatsapp: "971558289101",
   instagram: "glam_by_the_queen",
+  linkedin: "https://www.linkedin.com/in/meryem-osman",
   // TODO(Meryem): set the real domain.
   /** Final public URL, no trailing slash. Also update public/sitemap.xml and public/robots.txt. */
   url: "https://www.beautycharm.ae",

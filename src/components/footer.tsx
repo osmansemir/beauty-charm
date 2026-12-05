@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Instagram, Mail, MessageCircle } from "lucide-react";
+import { Instagram, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { navLinks } from "@/config/nav";
 import { emailHref, instagramUrl, site, whatsappUrl } from "@/config/site";
 
@@ -7,6 +7,7 @@ const socials = [
   { href: instagramUrl, label: "Instagram", Icon: Instagram, external: true },
   { href: whatsappUrl(), label: "WhatsApp", Icon: MessageCircle, external: true },
   { href: emailHref(), label: "Email", Icon: Mail, external: false },
+  { href: site.linkedin, label: "LinkedIn", Icon: Linkedin, external: true },
 ];
 
 function Footer() {
@@ -39,7 +40,7 @@ function Footer() {
 
         <div>
           <h2 className="mb-3 font-serif text-lg">Get in touch</h2>
-          <ul className="flex gap-3">
+          <ul className="flex flex-wrap gap-3">
             {socials.map(({ href, label, Icon, external }) => (
               <li key={label}>
                 <a

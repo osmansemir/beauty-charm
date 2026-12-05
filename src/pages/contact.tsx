@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Instagram, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import SectionHeading from "@/components/section-heading";
 import Seo from "@/components/seo";
 import { Button } from "@/components/ui/button";
@@ -99,6 +99,7 @@ function Contact() {
     { Icon: Mail, label: "Email", value: site.email, href: emailHref(), external: false },
     { Icon: Phone, label: "Phone", value: site.phone, href: phoneHref, external: false },
     { Icon: Instagram, label: "Instagram", value: `@${site.instagram}`, href: instagramUrl, external: true },
+    { Icon: Linkedin, label: "LinkedIn", value: "Meryem Osman", href: site.linkedin, external: true },
   ];
   return (
     <>

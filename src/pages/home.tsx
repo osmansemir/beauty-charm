@@ -127,7 +127,7 @@ function LocalBusinessJsonLd() {
     address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: site.country },
     areaServed: { "@type": "Country", name: "United Arab Emirates" },
     knowsLanguage: site.languages,
-    sameAs: [instagramUrl],
+    sameAs: [instagramUrl, site.linkedin],
   };
   return <script type="application/ld+json">{JSON.stringify(data)}</script>;
 }
