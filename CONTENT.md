@@ -80,11 +80,9 @@ add its address to `public/sitemap.xml`.
 ## Testimonials
 
 Real reviews go in the `realTestimonials` list in `src/data/testimonials.ts`
-(with the client's permission). The three sample reviews in
-`placeholderTestimonials` appear only when running `npm run dev`, with a
-"Placeholder" badge, and are left out of the live site entirely. The "Kind
-words" section stays hidden on the live site until there is at least one real
-review.
+(with the client's permission). The three invented reviews in
+`placeholderTestimonials` are shown on the site, including the live site, with
+a "Sample review" badge. Delete that list once real reviews are in.
 
 ## Launch checklist
 
@@ -92,7 +90,7 @@ review.
 - [ ] Prices, durations and FAQ answers marked `TODO` confirmed
 - [ ] Bridal photos added
 - [ ] `ogImage` in `site.ts` is the photo you want shown when the site is shared
-- [ ] Placeholder testimonials replaced or left hidden
+- [ ] Sample testimonials replaced with real ones
 - [ ] `npm run build` and `npm run lint` pass
 - [ ] Lighthouse (mobile) ≥ 90 in every category
 

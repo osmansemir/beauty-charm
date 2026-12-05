@@ -3,19 +3,16 @@ export type Testimonial = {
   name: string;
   /** e.g. "Bride, Dubai" */
   context: string;
-  /**
-   * true = invented sample text. Placeholders only appear in local
-   * development (npm run dev), never on the live site.
-   */
+  /** true = invented sample text, shown with a "Sample review" badge. */
   placeholder?: boolean;
 };
 
 /** Real client reviews (with their permission). Shown on the live site. */
 const realTestimonials: Testimonial[] = [];
 
-// PLACEHOLDER: sample text for local development only. Production builds drop
-// this list entirely, so the "Kind words" section stays hidden on the live
-// site until realTestimonials has at least one entry.
+// PLACEHOLDER: invented sample text, shown on the site (including the live
+// site) with a "Sample review" badge until real reviews replace them.
+// Delete this list once realTestimonials has entries.
 const placeholderTestimonials: Testimonial[] = [
   {
     quote:
@@ -40,6 +37,4 @@ const placeholderTestimonials: Testimonial[] = [
   },
 ];
 
-export const testimonials: Testimonial[] = import.meta.env.DEV
-  ? [...realTestimonials, ...placeholderTestimonials]
-  : realTestimonials;
+export const testimonials: Testimonial[] = [...realTestimonials, ...placeholderTestimonials];

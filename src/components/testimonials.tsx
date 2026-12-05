@@ -14,7 +14,7 @@ function Testimonials() {
             <figure className="relative flex h-full flex-col bg-white p-7 ring-1 ring-ink/5">
               {t.placeholder && (
                 <span className="absolute top-3 right-3 rounded-full bg-ink px-2 py-0.5 text-xs text-white">
-                  Placeholder (dev only)
+                  Sample review
                 </span>
               )}
               <span aria-hidden className="font-serif text-6xl leading-none text-blush-deep">“</span>
