@@ -10,9 +10,13 @@ export type Testimonial = {
   placeholder?: boolean;
 };
 
-// PLACEHOLDER: replace with real client reviews (with their permission),
-// then delete `placeholder: true` from each one.
-const allTestimonials: Testimonial[] = [
+/** Real client reviews (with their permission). Shown on the live site. */
+const realTestimonials: Testimonial[] = [];
+
+// PLACEHOLDER: sample text for local development only. Production builds drop
+// this list entirely, so the "Kind words" section stays hidden on the live
+// site until realTestimonials has at least one entry.
+const placeholderTestimonials: Testimonial[] = [
   {
     quote:
       "My makeup looked exactly like me, just glowing. It lasted from the morning photos until the last dance.",
@@ -36,6 +40,6 @@ const allTestimonials: Testimonial[] = [
   },
 ];
 
-export const testimonials = allTestimonials.filter(
-  (t) => !t.placeholder || import.meta.env.DEV,
-);
+export const testimonials: Testimonial[] = import.meta.env.DEV
+  ? [...realTestimonials, ...placeholderTestimonials]
+  : realTestimonials;

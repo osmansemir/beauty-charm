@@ -79,11 +79,12 @@ add its address to `public/sitemap.xml`.
 
 ## Testimonials
 
-The three reviews in `src/data/testimonials.ts` are **placeholders**. They
-appear only when running `npm run dev` (with a "Placeholder" badge) and never on
-the live site. Replace them with real reviews, with the client's permission,
-and remove `placeholder: true`. The section stays hidden until at least one
-real review exists.
+Real reviews go in the `realTestimonials` list in `src/data/testimonials.ts`
+(with the client's permission). The three sample reviews in
+`placeholderTestimonials` appear only when running `npm run dev`, with a
+"Placeholder" badge, and are left out of the live site entirely. The "Kind
+words" section stays hidden on the live site until there is at least one real
+review.
 
 ## Launch checklist
 
