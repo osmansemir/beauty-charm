@@ -104,11 +104,11 @@
 
 /* Entrance animation used by <Reveal> */
 .reveal {
-  opacity: 0;
-  transform: translateY(16px);
+  opacity: 0.4;
+  transform: translateY(10px);
   transition:
-    opacity 0.7s ease,
-    transform 0.7s ease;
+    opacity 0.35s ease-out,
+    transform 0.35s ease-out;
 }
 .reveal.is-visible {
   opacity: 1;
