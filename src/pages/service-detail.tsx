@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, Check, Clock, MessageCircle, Tag } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Clock, MessageCircle, Tag } from "lucide-react";
 import BookingCta from "@/components/booking-cta";
 import Gallery from "@/components/gallery";
 import Seo from "@/components/seo";
@@ -16,7 +16,7 @@ function ServiceDetail() {
   if (!service) return <NotFound />;
 
   const cover = getImage(service.coverImageId);
-  const gallery = imagesByCategory(service.galleryCategory);
+  const recentWork = imagesByCategory(service.galleryCategory).slice(0, 4);
   const message = `Hi ${site.firstName}, I'd like to book ${service.name} on [date].`;
 
   return (
@@ -65,6 +65,23 @@ function ServiceDetail() {
                 </li>
               ))}
             </ul>
+            {recentWork.length > 0 && (
+              <section className="mt-10" aria-labelledby="recent-work-title">
+                <h2 id="recent-work-title" className="text-2xl">Recent work</h2>
+                <Gallery
+                  images={recentWork}
+                  ratio="4/5"
+                  sizes="(min-width: 768px) 25vw, 50vw"
+                  className="mt-4 columns-2 md:columns-2 lg:columns-2"
+                />
+                <Link
+                  to={`/portfolio?category=${service.galleryCategory}`}
+                  className="inline-flex items-center gap-1.5 font-semibold text-rose-dark underline-offset-4 hover:underline"
+                >
+                  See more in the portfolio <ArrowRight className="size-4" aria-hidden />
+                </Link>
+              </section>
+            )}
             <Button asChild size="lg" className="mt-10 w-full sm:w-auto">
               <a href={whatsappUrl(message)} target="_blank" rel="noopener noreferrer">
                 <MessageCircle aria-hidden /> Book this service
@@ -73,15 +90,6 @@ function ServiceDetail() {
           </div>
         </div>
       </section>
-
-      {gallery.length > 0 && (
-        <section className="container-page py-12" aria-labelledby="gallery-title">
-          <h2 id="gallery-title" className="mb-8 text-center text-3xl md:text-4xl">
-            {service.name} looks
-          </h2>
-          <Gallery images={gallery} className="lg:columns-3" />
-        </section>
-      )}
 
       <BookingCta message={message} />
     </>

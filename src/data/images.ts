@@ -25,6 +25,9 @@ export type PortfolioImage = {
   hidden?: boolean;
 };
 
+// TODO: tag bridal photos. None of the current photos is described as a bride or
+// wedding look; set `category: "bridal"` on the right ones once Meryem confirms.
+// photo-7 and photo-8 are left out: near-duplicates of photo-5.
 export const images: PortfolioImage[] = [
   { id: "meryem", src: "/images/meryem.png", alt: "Portrait of Meryem Osman, makeup artist", category: "natural", width: 800, height: 800, hidden: true },
   { id: "photo-1", src: "/images/photo_1_2026-12-05_17-51-18.jpg", alt: "Glam makeup with a classic red lip and lifted lashes", category: "glam", width: 960, height: 1280, hero: true },
@@ -32,8 +35,6 @@ export const images: PortfolioImage[] = [
   { id: "photo-3", src: "/images/photo_3_2026-12-05_17-51-18.jpg", alt: "Sculpted glam with a satin nude lip", category: "glam", width: 960, height: 1280 },
   { id: "photo-4", src: "/images/photo_4_2026-12-05_17-51-18.jpg", alt: "Polished natural makeup with a soft nude lip", category: "natural", width: 960, height: 1280 },
   { id: "photo-5", src: "/images/photo_5_2026-12-05_17-51-18.jpg", alt: "Evening look with glowing skin and soft definition", category: "events", width: 960, height: 1280 },
-  { id: "photo-7", src: "/images/photo_7_2026-12-05_17-51-18.jpg", alt: "Full look for an evening event, styled with a white corset top", category: "events", width: 960, height: 1280 },
-  { id: "photo-8", src: "/images/photo_8_2026-12-05_17-51-18.jpg", alt: "Over-the-shoulder view of a glowing evening look", category: "events", width: 960, height: 1280 },
   { id: "photo-9", src: "/images/photo_9_2026-12-05_17-51-18.jpg", alt: "Editorial beauty shot with dewy skin and a flushed cheek", category: "editorial", width: 823, height: 1280, featured: true, hero: true },
   { id: "photo-10", src: "/images/photo_10_2026-12-05_17-51-18.jpg", alt: "Fresh, skin-first editorial makeup with a cropped haircut", category: "editorial", width: 945, height: 1113 },
   { id: "photo-11", src: "/images/photo_11_2026-12-05_17-51-18.jpg", alt: "Fashion editorial look with luminous skin and a headscarf", category: "editorial", width: 912, height: 1075 },

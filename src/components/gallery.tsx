@@ -7,10 +7,13 @@ import { cn } from "@/lib/utils";
 type GalleryProps = {
   images: PortfolioImage[];
   className?: string;
+  /** Crop every photo to the same ratio, e.g. "4/5". */
+  ratio?: string;
+  sizes?: string;
 };
 
 /** Masonry grid (2 / 3 / 4 columns) that opens a lightbox on click. */
-function Gallery({ images, className }: GalleryProps) {
+function Gallery({ images, className, ratio, sizes }: GalleryProps) {
   const [index, setIndex] = useState<number | null>(null);
   return (
     <>
@@ -26,7 +29,8 @@ function Gallery({ images, className }: GalleryProps) {
               <Photo
                 image={img}
                 width={600}
-                sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                ratio={ratio}
+                sizes={sizes ?? "(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"}
                 alt=""
                 className="transition-transform duration-700 group-hover:scale-105"
               />
