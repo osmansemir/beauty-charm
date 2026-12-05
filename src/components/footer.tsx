@@ -18,7 +18,7 @@ function Footer() {
             <img src="/bc-logo.svg" alt="" width={64} height={64} className="size-16" />
             <span className="font-serif text-xl">{site.name}</span>
           </Link>
-          <p className="mt-4 max-w-xs text-ink-soft">
+          <p className="mt-4 max-w-xs text-ink">
             {site.tagline}. <br />
             {site.serviceArea}.
           </p>
@@ -53,11 +53,11 @@ function Footer() {
               </li>
             ))}
           </ul>
-          <p className="mt-4 break-all text-sm text-ink-soft">{site.email}</p>
+          <p className="mt-4 break-all text-sm text-ink">{site.email}</p>
         </div>
       </div>
       <div className="border-t border-ink/10">
-        <p className="container-page py-5 text-sm text-ink-soft">
+        <p className="container-page py-5 text-sm text-ink">
           &copy; {new Date().getFullYear()} {site.name} by {site.artist}. All rights reserved.
         </p>
       </div>

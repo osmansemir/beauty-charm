@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
+import WhatsAppFab from "@/components/whatsapp-fab";
 
 /** Scrolls to the top when the path changes (not on ?query changes). */
 function ScrollToTop() {
@@ -27,6 +28,7 @@ function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <WhatsAppFab />
     </div>
   );
 }

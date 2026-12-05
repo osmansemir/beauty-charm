@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TODO: replace the domain with the real one (see CONTENT.md) and add a line per new service. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.beautycharm.ae/</loc></url>
+  <url><loc>https://www.beautycharm.ae/portfolio</loc></url>
+  <url><loc>https://www.beautycharm.ae/services</loc></url>
+  <url><loc>https://www.beautycharm.ae/services/bridal</loc></url>
+  <url><loc>https://www.beautycharm.ae/services/special-events</loc></url>
+  <url><loc>https://www.beautycharm.ae/services/full-face-with-lashes</loc></url>
+  <url><loc>https://www.beautycharm.ae/services/photoshoot-editorial</loc></url>
+  <url><loc>https://www.beautycharm.ae/about</loc></url>
+  <url><loc>https://www.beautycharm.ae/contact</loc></url>
+</urlset>
