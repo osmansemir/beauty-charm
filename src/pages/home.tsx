@@ -5,12 +5,12 @@ import Services from "@/components/services";
 
 function Home() {
   return (
-    <>
+    <div className="container-page">
       <Hero />
       <About />
       <Services />
       <Contact />
-    </>
+    </div>
   );
 }
 

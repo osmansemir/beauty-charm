@@ -1,7 +1,7 @@
 function About() {
   return (
     <section id="About" className="flex flex-col items-center">
-      <div className="text-2xl font-stylish py-10">
+      <div className="text-2xl font-script py-10">
         <span className="font-serif text-3xl">MUA</span> based in Dubai
       </div>
       <div className="bg-secondary py-10 w-full min-h-80 gap-5 grid grid-cols-2 items-center">

@@ -1,45 +1,23 @@
-@import url("https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Ms+Madi&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
-.lora-normal {
-  font-family: "Lora", serif;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-style: normal;
-}
+/* Brand tokens: bg-blush, text-ink, bg-rose, font-script, … */
+@theme {
+  --color-blush: oklch(0.8405 0.0878 19.07); /* signature pink blocks */
+  --color-blush-soft: oklch(0.945 0.03 19); /* pale pink backgrounds */
+  --color-blush-deep: oklch(0.7757 0.1317 20.53); /* accents, borders */
+  --color-rose: oklch(0.5 0.13 17); /* buttons: passes AA with white text */
+  --color-rose-dark: oklch(0.43 0.12 17);
+  --color-ink: oklch(0.24 0.02 20); /* body text */
+  --color-ink-soft: oklch(0.45 0.02 20); /* secondary text */
+  --color-cream: #fafafa; /* page background */
 
-@theme inline {
-  --font-sans: var(--font-sans);
-  --font-serif: var(--font-serif);
-  --font-stylish: var(--font-stylish);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
+  --font-serif: "Lora", ui-serif, Georgia, serif;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Ms Madi", cursive;
+
   --animate-marquee: marquee var(--duration) infinite linear;
   --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
   @keyframes marquee {
@@ -60,37 +38,100 @@
   }
 }
 
+/* shadcn/ui semantic tokens, mapped onto the brand palette */
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.7757 0.1317 20.53);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.8405 0.0878 19.07);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --background: var(--color-cream);
+  --foreground: var(--color-ink);
+  --primary: var(--color-rose);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: var(--color-blush);
+  --secondary-foreground: var(--color-ink);
+  --muted: var(--color-blush-soft);
+  --muted-foreground: var(--color-ink-soft);
+  --accent: var(--color-blush-soft);
+  --accent-foreground: var(--color-ink);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --font-serif: "Lora", ui-serif, serif, system-ui;
-  --font-stylish: "Ms Madi", ui-serif, serif, system-ui;
-  --font-sans: "Nunito", ui-sans-serif, sans-serif, system-ui;
+  --border: oklch(0.9 0.02 19);
+  --input: oklch(0.9 0.02 19);
+  --ring: var(--color-rose);
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: var(--container-6xl);
+  margin-inline: auto;
+  padding-inline: --spacing(4);
+  @variant sm {
+    padding-inline: --spacing(6);
+  }
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    scroll-padding-top: 5rem;
+  }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif text-balance;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-rose;
   }
 }
 
+/* Entrance animation used by <Reveal> */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-marquee,
+  .animate-marquee-vertical {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
