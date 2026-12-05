@@ -1,21 +1,27 @@
-import { images, imageUrl } from "@/data/images";
+import { Marquee } from "@/components/ui/marquee";
+import Photo from "@/components/ui/photo";
+import { images } from "@/data/images";
 
 const heroImages = images.filter((img) => img.hero);
 
+/** Decorative, continuously scrolling photo strip (pauses on hover). */
 function HeroMarquee() {
   return (
-    <div className="relative flex w-full flex-col items-center justify-center overflow-hidden">
-      <div className="flex gap-1">
+    <div aria-hidden className="relative w-full overflow-hidden">
+      <Marquee pauseOnHover repeat={4} className="p-0 [--duration:70s] [--gap:0.375rem]">
         {heroImages.map((img) => (
-          <div key={img.id} className="w-65 h-80 shrink-0">
-            <img
-              className="size-full object-cover"
-              src={imageUrl(img, 520)}
-              alt={img.alt}
+          <div key={img.id} className="w-52 shrink-0 sm:w-64 md:w-72">
+            <Photo
+              image={img}
+              ratio="4/5"
+              width={600}
+              sizes="(min-width: 768px) 288px, (min-width: 640px) 256px, 208px"
+              alt=""
+              loading="eager"
             />
           </div>
         ))}
-      </div>
+      </Marquee>
     </div>
   );
 }
