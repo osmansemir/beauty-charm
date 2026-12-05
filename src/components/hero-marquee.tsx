@@ -18,6 +18,7 @@ function HeroMarquee() {
               sizes="(min-width: 768px) 288px, (min-width: 640px) 256px, 208px"
               alt=""
               loading="eager"
+              fetchPriority="high"
             />
           </div>
         ))}
