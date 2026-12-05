@@ -3,7 +3,7 @@ function Header() {
     <>
       <header className="flex flex-col items-center">
         <div className="size-50 ">
-          <img src="bc-logo.svg" />
+          <img src="/bc-logo.svg" alt="Beauty Charm" />
         </div>
         <nav className=" font-serif pb-3">
           <ul className="flex gap-6">
