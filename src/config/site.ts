@@ -14,12 +14,12 @@ export const site = {
   serviceArea: "Based in Dubai, available across the UAE",
   languages: ["Arabic", "English"],
 
-  // TODO(Meryem): replace every value below with the real details.
-  email: "hello@beautycharm.com",
-  phone: "+971 00 000 0000",
+  email: "meruasel21@gmail.com",
+  phone: "+971 55 828 9101",
   /** International format, digits only, no "+" (used for wa.me links). */
-  whatsapp: "971000000000",
-  instagram: "beautycharm",
+  whatsapp: "971558289101",
+  instagram: "glam_by_the_queen",
+  // TODO(Meryem): set the real domain.
   /** Final public URL, no trailing slash. Also update public/sitemap.xml and public/robots.txt. */
   url: "https://www.beautycharm.ae",
   /** Image used when the site is shared on social media (path under public/). */

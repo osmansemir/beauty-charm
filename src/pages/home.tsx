@@ -9,7 +9,7 @@ import ServiceCard from "@/components/service-card";
 import Testimonials from "@/components/testimonials";
 import { Button } from "@/components/ui/button";
 import Photo from "@/components/ui/photo";
-import { absoluteUrl, site } from "@/config/site";
+import { absoluteUrl, instagramUrl, site } from "@/config/site";
 import { about } from "@/data/about";
 import { featuredImages, getImage } from "@/data/portfolio";
 import { services } from "@/data/services";
@@ -127,7 +127,7 @@ function LocalBusinessJsonLd() {
     address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: site.country },
     areaServed: { "@type": "Country", name: "United Arab Emirates" },
     knowsLanguage: site.languages,
-    sameAs: [`https://instagram.com/${site.instagram}`],
+    sameAs: [instagramUrl],
   };
   return <script type="application/ld+json">{JSON.stringify(data)}</script>;
 }

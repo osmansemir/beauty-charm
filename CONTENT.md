@@ -87,7 +87,6 @@ real review exists.
 
 ## Launch checklist
 
-- [ ] Real email, phone, WhatsApp number and Instagram in `site.ts`
 - [ ] Domain set in `site.ts`, `sitemap.xml` and `robots.txt`
 - [ ] Prices, durations and FAQ answers marked `TODO` confirmed
 - [ ] Bridal photos added
