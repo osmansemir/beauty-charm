@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 110" width="800" height="110" role="img" aria-label="Brand colours: blush, blush soft, rose, ink, cream" font-family="Georgia,serif">
+  <rect x="4" y="4" width="152" height="102" rx="12" fill="#FFB4B4" stroke="#E8CFCF"/>
+  <text x="20" y="66" font-size="18" fill="#281C1B">Blush</text>
+  <text x="20" y="88" font-size="13" fill="#281C1B">#FFB4B4</text>
+  <rect x="164" y="4" width="152" height="102" rx="12" fill="#FFE5E5" stroke="#E8CFCF"/>
+  <text x="180" y="66" font-size="18" fill="#281C1B">Blush soft</text>
+  <text x="180" y="88" font-size="13" fill="#281C1B">#FFE5E5</text>
+  <rect x="324" y="4" width="152" height="102" rx="12" fill="#A03E48" stroke="#E8CFCF"/>
+  <text x="340" y="66" font-size="18" fill="#fff">Rose</text>
+  <text x="340" y="88" font-size="13" fill="#fff">#A03E48</text>
+  <rect x="484" y="4" width="152" height="102" rx="12" fill="#281C1B" stroke="#E8CFCF"/>
+  <text x="500" y="66" font-size="18" fill="#fff">Ink</text>
+  <text x="500" y="88" font-size="13" fill="#fff">#281C1B</text>
+  <rect x="644" y="4" width="152" height="102" rx="12" fill="#FAFAFA" stroke="#E8CFCF"/>
+  <text x="660" y="66" font-size="18" fill="#281C1B">Cream</text>
+  <text x="660" y="88" font-size="13" fill="#281C1B">#FAFAFA</text>
+</svg>
